@@ -1,0 +1,145 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a; /* тёмно-синий, как зимнее небо */
+    color: #e2e8f0;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Лёгкий градиент сверху, будто свет от гирлянд */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to bottom, #fbbf24 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.1;
+}
+
+header {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #fbbf24; /* золотая рамка */
+    box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Эффект «мерцания» для заголовка */
+h1 {
+    color: #fbbf24;
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.8), 0 0 30px rgba(251, 191, 36, 0.4);
+    font-size: 2rem;
+    margin: 0;
+    animation: pulse 3s infinite alternate;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
+    to { text-shadow: 0 0 30px rgba(251, 191, 36, 0.9); }
+}
+
+p {
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+button {
+    background-color: #dc2626; /* красный, как шар */
+    color: #ffffff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.8);
+}
+
+.counter {
+    margin-top: 15px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+h2 {
+    color: #ffffff;
+    border-bottom: 2px solid #22c55e;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+ul {
+    background: #1e293b; /* полупрозрачный синий */
+    padding: 20px 20px 20px 40px;
+    border-radius: 12px;
+    border: 2px solid #22c55e; /* зелёная рамка, как ёлка */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    list-style-type: none;
+    margin-top: 20px;
+}
+
+ul li {
+    color: #ffffff;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Иконка-снежинка перед каждым пунктом списка */
+ul li::before {
+    content: "❄";
+    position: absolute;
+    left: 0;
+    color: #fbbf24;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    header { padding: 20px; }
+}
+/* Снежинки: задний план, плавный дрейф и вращение */
+.snowflake {
+    position: fixed;
+    top: -30px;
+    color: #ffffff;
+    pointer-events: none;
+    z-index: -1;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+}
+header {
+  touch-action: pan-y; /* разрешает вертикальный свайп и запрещает остальное */
+  user-select: none;   /* чтобы текст не выделялся при свайпе */
+}
+
+
+/* Падение сверху вниз */
+@keyframes fall {
+    0%   { top: -30px; }
+    100% { top: 110vh; }
+}
+
+/* Покачивание влево-вправо */
+@keyframes sway {
+    0%, 100% { margin-left: 0; }
+    50%      { margin-left: 25px; }
+}

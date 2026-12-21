@@ -1,0 +1,286 @@
+<!<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой новогодний сайт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Гирлянда сверху -->
+    <div class="garland">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    </div>
+
+    <header>
+        <h1>Что такое выгорание?</h1>
+        <p>В процессе...</p>
+    </header>
+
+    <button id="myButton">Нажми меня</button>
+    <div class="counter" id="counter">Кнопка нажата: 0 раз</div>
+
+    <h2>Мой список дел</h2>
+    <ul>
+        <li>Сделать сайт</li>
+        <li>Выложить на GitHub</li>
+    </ul>
+
+    <script>
+        // === Падающий снег ===
+        function createSnow() {
+            const count = 40; // количество снежинок
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('snowflake');
+                flake.textContent = '❄';
+
+                const size = Math.random() * 12 + 8;
+                flake.style.fontSize = size + 'px';
+                flake.style.left = Math.random() * 100 + 'vw';
+
+                const duration = Math.random() * 7 + 5;
+                flake.style.animationDuration = duration + 's';
+                flake.style.animationDelay = -(Math.random() * 10) + 's';
+                flake.style.opacity = Math.random() * 0.5 + 0.4;
+
+                document.body.appendChild(flake);
+            }
+        }
+        createSnow();
+
+        // === Взрыв снежинок при нажатии кнопки ===
+        function burst(x, y) {
+            const pieces = 12;
+
+            for (let i = 0; i < pieces; i++) {
+                const p = document.createElement('div');
+                p.textContent = '❄';
+                p.style.position = 'fixed';
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.color = '#fbbf24';
+                p.style.fontSize = Math.random() * 10 + 12 + 'px';
+                p.style.pointerEvents = 'none';
+                p.style.zIndex = 10;
+
+                document.body.appendChild(p);
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+
+                p.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${dx}px, ${dy}px) scale(0.3)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 500 + 500,
+                    easing: 'ease-out'
+                });
+
+                setTimeout(() => p.remove(), 1100);
+            }
+        }
+
+        // === Конфетти при каждом 5-м нажатии кнопки ===
+        function confetti() {
+            const pieces = 20;
+
+            for (let i = 0; i < pieces; i++) {
+                const c = document.createElement('div');
+                c.textContent = ['🎉', '🎊', '⭐', '❄'][Math.floor(Math.random() * 4)];
+                c.style.position = 'fixed';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-30px';
+                c.style.fontSize = Math.random() * 10 + 14 + 'px';
+                c.style.pointerEvents = 'none';
+                c.style.zIndex = 10;
+
+                document.body.appendChild(c);
+
+                c.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 1500 + 1500,
+                    easing: 'ease-in'
+                });
+
+                setTimeout(() => c.remove(), 3200);
+            }
+        }
+
+        // === Обработчик кнопки ===
+        document.getElementById('myButton').addEventListener('click', function (e) {
+            let count = parseInt(document.getElementById('counter').innerText.split(': ')[1]) || 0;
+            count++;
+            document.getElementById('counter').innerText = 'Кнопка нажата: ' + count + ' раз';
+
+            burst(e.clientX, e.clientY);
+
+            if (count % 5 === 0) {
+                confetti();
+            }
+        });
+      // === ПАСХАЛКА 1: пять тапов по заголовку ===
+let headerTaps = 0;
+
+document.querySelector('header').addEventListener('click', function () {
+    headerTaps++;
+    console.log('Тап по шапке: ' + headerTaps); // подсказка себе для отладки
+
+    if (headerTaps === 5) {
+        activateSecret();
+        headerTaps = 0; // сброс, чтобы можно было активировать снова
+    }
+});
+
+function activateSecret() {
+    // Усиливаем снегопад: добавляем ещё 80 снежинок
+    for (let i = 0; i < 40; i++) {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.textContent = '❄';
+        flake.style.fontSize = Math.random() * 14 + 8 + 'px';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.animationDuration = Math.random() * 5 + 3 + 's';
+        flake.style.animationDelay = -(Math.random() * 5) + 's';
+        flake.style.opacity = Math.random() * 0.5 + 0.4;
+        document.body.appendChild(flake);
+    }
+
+    confetti();
+    confetti(); // двойное конфетти для праздника
+
+    // Секретное сообщение
+    const secret = document.createElement('div');
+    secret.textContent = '🎁 Секрет найден! С наступающим 2027 годом!';
+    secret.style.position = 'fixed';
+    secret.style.top = '50%';
+    secret.style.left = '50%';
+    secret.style.transform = 'translate(-50%, -50%)';
+    secret.style.background = 'rgba(251, 191, 36, 0.95)';
+    secret.style.color = '#1e293b';
+    secret.style.padding = '20px 30px';
+    secret.style.borderRadius = '15px';
+    secret.style.fontSize = '20px';
+    secret.style.fontWeight = 'bold';
+    secret.style.zIndex = 100;
+    secret.style.boxShadow = '0 0 30px rgba(251, 191, 36, 0.8)';
+    document.body.appendChild(secret);
+
+    // Сообщение плавно исчезает через 3 секунды
+    secret.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 2500 });
+    setTimeout(() => secret.remove(), 3100);
+}
+
+// === ПАСХАЛКА 2: код Konami на клавиатуре ===
+const secretCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+let pressedKeys = [];
+
+document.addEventListener('keydown', function (e) {
+    pressedKeys.push(e.key);
+    pressedKeys = pressedKeys.slice(-secretCode.length); // храним только последние 10 клавиш
+
+    if (pressedKeys.join(',') === secretCode.join(',')) {
+        // Большой салют из центра экрана
+        burst(window.innerWidth / 2, window.innerHeight / 2);
+        burst(window.innerWidth / 3, window.innerHeight / 3);
+        burst(window.innerWidth / 1.5, window.innerHeight / 2);
+        confetti();
+        pressedKeys = [];
+    }
+});
+// === ПАСХАЛКА: свайп вниз по заголовку ===
+const header = document.querySelector('header');
+let startY = 0;
+let isDragging = false;
+
+header.addEventListener('pointerdown', (e) => {
+    // Работаем и с пальцем, и с мышкой
+    if (e.pointerType === 'mouse') return; // на мышке свайп не нужен
+    startY = e.clientY;
+    isDragging = true;
+});
+
+header.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    // Тут можно было бы двигать элемент, но нам нужен только факт свайпа
+});
+
+header.addEventListener('pointerup', (e) => {
+    if (!isDragging) return;
+
+    const endY = e.clientY;
+    const distance = endY - startY;
+
+    // Если потянули вниз хотя бы на 50px — это свайп
+    if (distance > 50) {
+        triggerSwipeSnow();
+    }
+
+    isDragging = false;
+    startY = 0;
+});
+
+function triggerSwipeSnow() {
+    console.log('Свайп-пасхалка сработала!');
+
+    // Очень густой снегопад: 100 снежинок
+    for (let i = 0; i < 100; i++) {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.textContent = '❄';
+        flake.style.fontSize = Math.random() * 16 + 10 + 'px';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.animationDuration = Math.random() * 4 + 2 + 's';
+        flake.style.animationDelay = -(Math.random() * 5) + 's';
+        flake.style.opacity = Math.random() * 0.6 + 0.3;
+        document.body.appendChild(flake);
+    }
+
+    confetti();
+
+    // Секретное сообщение
+    const secret = document.createElement('div');
+    secret.textContent = '❄️ Свайп найден! Снега ещё больше! ❄️';
+    secret.style.position = 'fixed';
+    secret.style.top = '20%';
+    secret.style.left = '50%';
+    secret.style.transform = 'translateX(-50%)';
+    secret.style.background = '#1e293b';
+    secret.style.color = '#fbbf24';
+    secret.style.padding = '12px 24px';
+    secret.style.borderRadius = '20px';
+    secret.style.fontSize = '18px';
+    secret.style.fontWeight = 'bold';
+    secret.style.zIndex = 1000;
+    secret.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+    document.body.appendChild(secret);
+
+    secret.animate(
+        [{ opacity: 0, transform: 'translateX(-50%) translateY(-10px)' },
+         { opacity: 1, transform: 'translateX(-50%) translateY(0)' }],
+        { duration: 300, fill: 'forwards' }
+    );
+
+    setTimeout(() => {
+        secret.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 400, fill: 'forwards' }
+        );
+        setTimeout(() => secret.remove(), 500);
+    }, 2000);
+}
+
+    </script>
+
+</body>
+</html>
