@@ -1,4 +1,4 @@
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -6,15 +6,15 @@
     <title>Мой новогодний сайт</title>
     <link rel="stylesheet" href="style.css">
 </head>
-  <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
-
-<nav class="menu" id="menu">
-  <button id="themeToggle">🎄 Новогодняя тема</button>
-  <a href="https://vk.com/serggo_fomin" target="_blank" rel="noopener">💬 Поддержка</a>
-  <button id="exitBtn">🚪 Выход</button>
-</nav>
-
 <body>
+
+    <!-- Меню -->
+    <button class="menu-btn" id="menuBtn" aria-label="Меню">☰</button>
+    <nav class="menu" id="menu">
+      <button id="themeToggle">🎄 Новогодняя тема</button>
+      <a href="https://vk.com/serggo_fomin" target="_blank" rel="noopener">💬 Поддержка</a>
+      <button id="exitBtn">🚪 Выход</button>
+    </nav>
 
     <!-- Гирлянда сверху -->
     <div class="garland">
@@ -40,8 +40,16 @@
     </ul>
 
     <script>
+        // === Снег включён? (новогодняя тема) ===
+        function snowEnabled() {
+            return document.body.classList.contains('new-year') ||
+                   localStorage.getItem('nyTheme') === '1';
+        }
+
         // === Падающий снег ===
         function createSnow() {
+            if (!snowEnabled()) return; // тема выключена — снег не создаём
+
             const count = 40; // количество снежинок
 
             for (let i = 0; i < count; i++) {
@@ -61,7 +69,6 @@
                 document.body.appendChild(flake);
             }
         }
-        createSnow();
 
         // === Взрыв снежинок при нажатии кнопки ===
         function burst(x, y) {
@@ -137,157 +144,208 @@
                 confetti();
             }
         });
-      // === ПАСХАЛКА 1: пять тапов по заголовку ===
-let headerTaps = 0;
 
-document.querySelector('header').addEventListener('click', function () {
-    headerTaps++;
-    console.log('Тап по шапке: ' + headerTaps); // подсказка себе для отладки
+        // === ПАСХАЛКА 1: пять тапов по заголовку ===
+        let headerTaps = 0;
 
-    if (headerTaps === 5) {
-        activateSecret();
-        headerTaps = 0; // сброс, чтобы можно было активировать снова
-    }
-});
+        document.querySelector('header').addEventListener('click', function () {
+            headerTaps++;
 
-function activateSecret() {
-    // Усиливаем снегопад: добавляем ещё 80 снежинок
-    for (let i = 0; i < 40; i++) {
-        const flake = document.createElement('div');
-        flake.classList.add('snowflake');
-        flake.textContent = '❄';
-        flake.style.fontSize = Math.random() * 14 + 8 + 'px';
-        flake.style.left = Math.random() * 100 + 'vw';
-        flake.style.animationDuration = Math.random() * 5 + 3 + 's';
-        flake.style.animationDelay = -(Math.random() * 5) + 's';
-        flake.style.opacity = Math.random() * 0.5 + 0.4;
-        document.body.appendChild(flake);
-    }
+            if (headerTaps === 5) {
+                activateSecret();
+                headerTaps = 0; // сброс, чтобы можно было активировать снова
+            }
+        });
 
-    confetti();
-    confetti(); // двойное конфетти для праздника
+        function activateSecret() {
+            // Усиливаем снегопад — только если включена новогодняя тема
+            if (snowEnabled()) {
+                for (let i = 0; i < 40; i++) {
+                    const flake = document.createElement('div');
+                    flake.classList.add('snowflake');
+                    flake.textContent = '❄';
+                    flake.style.fontSize = Math.random() * 14 + 8 + 'px';
+                    flake.style.left = Math.random() * 100 + 'vw';
+                    flake.style.animationDuration = Math.random() * 5 + 3 + 's';
+                    flake.style.animationDelay = -(Math.random() * 5) + 's';
+                    flake.style.opacity = Math.random() * 0.5 + 0.4;
+                    document.body.appendChild(flake);
+                }
+            }
 
-    // Секретное сообщение
-    const secret = document.createElement('div');
-    secret.textContent = '🎁 Секрет найден! С наступающим 2027 годом!';
-    secret.style.position = 'fixed';
-    secret.style.top = '50%';
-    secret.style.left = '50%';
-    secret.style.transform = 'translate(-50%, -50%)';
-    secret.style.background = 'rgba(251, 191, 36, 0.95)';
-    secret.style.color = '#1e293b';
-    secret.style.padding = '20px 30px';
-    secret.style.borderRadius = '15px';
-    secret.style.fontSize = '20px';
-    secret.style.fontWeight = 'bold';
-    secret.style.zIndex = 100;
-    secret.style.boxShadow = '0 0 30px rgba(251, 191, 36, 0.8)';
-    document.body.appendChild(secret);
+            confetti();
+            confetti(); // двойное конфетти для праздника
 
-    // Сообщение плавно исчезает через 3 секунды
-    secret.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 2500 });
-    setTimeout(() => secret.remove(), 3100);
-}
+            // Секретное сообщение
+            const secret = document.createElement('div');
+            secret.textContent = '🎁 Секрет найден! С наступающим 2027 годом!';
+            secret.style.position = 'fixed';
+            secret.style.top = '50%';
+            secret.style.left = '50%';
+            secret.style.transform = 'translate(-50%, -50%)';
+            secret.style.background = 'rgba(251, 191, 36, 0.95)';
+            secret.style.color = '#1e293b';
+            secret.style.padding = '20px 30px';
+            secret.style.borderRadius = '15px';
+            secret.style.fontSize = '20px';
+            secret.style.fontWeight = 'bold';
+            secret.style.zIndex = 100;
+            secret.style.boxShadow = '0 0 30px rgba(251, 191, 36, 0.8)';
+            document.body.appendChild(secret);
 
-// === ПАСХАЛКА 2: код Konami на клавиатуре ===
-const secretCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-let pressedKeys = [];
+            // Сообщение плавно исчезает через 3 секунды
+            secret.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 2500 });
+            setTimeout(() => secret.remove(), 3100);
+        }
 
-document.addEventListener('keydown', function (e) {
-    pressedKeys.push(e.key);
-    pressedKeys = pressedKeys.slice(-secretCode.length); // храним только последние 10 клавиш
+        // === ПАСХАЛКА 2: код Konami на клавиатуре ===
+        const secretCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        let pressedKeys = [];
 
-    if (pressedKeys.join(',') === secretCode.join(',')) {
-        // Большой салют из центра экрана
-        burst(window.innerWidth / 2, window.innerHeight / 2);
-        burst(window.innerWidth / 3, window.innerHeight / 3);
-        burst(window.innerWidth / 1.5, window.innerHeight / 2);
-        confetti();
-        pressedKeys = [];
-    }
-});
-// === ПАСХАЛКА: свайп вниз по заголовку ===
-const header = document.querySelector('header');
-let startY = 0;
-let isDragging = false;
+        document.addEventListener('keydown', function (e) {
+            pressedKeys.push(e.key);
+            pressedKeys = pressedKeys.slice(-secretCode.length); // храним только последние 10 клавиш
 
-header.addEventListener('pointerdown', (e) => {
-    // Работаем и с пальцем, и с мышкой
-    if (e.pointerType === 'mouse') return; // на мышке свайп не нужен
-    startY = e.clientY;
-    isDragging = true;
-});
+            if (pressedKeys.join(',') === secretCode.join(',')) {
+                // Большой салют из центра экрана
+                burst(window.innerWidth / 2, window.innerHeight / 2);
+                burst(window.innerWidth / 3, window.innerHeight / 3);
+                burst(window.innerWidth / 1.5, window.innerHeight / 2);
+                confetti();
+                pressedKeys = [];
+            }
+        });
 
-header.addEventListener('pointermove', (e) => {
-    if (!isDragging) return;
-    // Тут можно было бы двигать элемент, но нам нужен только факт свайпа
-});
+        // === ПАСХАЛКА 3: свайп вниз по заголовку ===
+        const header = document.querySelector('header');
+        let startY = 0;
+        let isDragging = false;
 
-header.addEventListener('pointerup', (e) => {
-    if (!isDragging) return;
+        header.addEventListener('pointerdown', (e) => {
+            startY = e.clientY;
+            isDragging = true;
+        });
 
-    const endY = e.clientY;
-    const distance = endY - startY;
+        header.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
 
-    // Если потянули вниз хотя бы на 50px — это свайп
-    if (distance > 50) {
-        triggerSwipeSnow();
-    }
+            const distance = e.clientY - startY;
 
-    isDragging = false;
-    startY = 0;
-});
+            // Если потянули вниз хотя бы на 50px — это свайп
+            if (distance > 50) {
+                triggerSwipeSnow();
+            }
 
-function triggerSwipeSnow() {
-    console.log('Свайп-пасхалка сработала!');
+            isDragging = false;
+            startY = 0;
+        });
 
-    // Очень густой снегопад: 100 снежинок
-    for (let i = 0; i < 100; i++) {
-        const flake = document.createElement('div');
-        flake.classList.add('snowflake');
-        flake.textContent = '❄';
-        flake.style.fontSize = Math.random() * 16 + 10 + 'px';
-        flake.style.left = Math.random() * 100 + 'vw';
-        flake.style.animationDuration = Math.random() * 4 + 2 + 's';
-        flake.style.animationDelay = -(Math.random() * 5) + 's';
-        flake.style.opacity = Math.random() * 0.6 + 0.3;
-        document.body.appendChild(flake);
-    }
+        function triggerSwipeSnow() {
+            // Густой снегопад — только при включённой теме
+            if (snowEnabled()) {
+                for (let i = 0; i < 100; i++) {
+                    const flake = document.createElement('div');
+                    flake.classList.add('snowflake');
+                    flake.textContent = '❄';
+                    flake.style.fontSize = Math.random() * 16 + 10 + 'px';
+                    flake.style.left = Math.random() * 100 + 'vw';
+                    flake.style.animationDuration = Math.random() * 4 + 2 + 's';
+                    flake.style.animationDelay = -(Math.random() * 5) + 's';
+                    flake.style.opacity = Math.random() * 0.6 + 0.3;
+                    document.body.appendChild(flake);
+                }
+            }
 
-    confetti();
+            confetti();
 
-    // Секретное сообщение
-    const secret = document.createElement('div');
-    secret.textContent = '❄️ Свайп найден! Снега ещё больше! ❄️';
-    secret.style.position = 'fixed';
-    secret.style.top = '20%';
-    secret.style.left = '50%';
-    secret.style.transform = 'translateX(-50%)';
-    secret.style.background = '#1e293b';
-    secret.style.color = '#fbbf24';
-    secret.style.padding = '12px 24px';
-    secret.style.borderRadius = '20px';
-    secret.style.fontSize = '18px';
-    secret.style.fontWeight = 'bold';
-    secret.style.zIndex = 1000;
-    secret.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
-    document.body.appendChild(secret);
+            // Секретное сообщение
+            const secret = document.createElement('div');
+            secret.textContent = '❄️ Свайп найден! Снега ещё больше! ❄️';
+            secret.style.position = 'fixed';
+            secret.style.top = '20%';
+            secret.style.left = '50%';
+            secret.style.transform = 'translateX(-50%)';
+            secret.style.background = '#1e293b';
+            secret.style.color = '#fbbf24';
+            secret.style.padding = '12px 24px';
+            secret.style.borderRadius = '20px';
+            secret.style.fontSize = '18px';
+            secret.style.fontWeight = 'bold';
+            secret.style.zIndex = 1000;
+            secret.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            document.body.appendChild(secret);
 
-    secret.animate(
-        [{ opacity: 0, transform: 'translateX(-50%) translateY(-10px)' },
-         { opacity: 1, transform: 'translateX(-50%) translateY(0)' }],
-        { duration: 300, fill: 'forwards' }
-    );
+            secret.animate(
+                [{ opacity: 0, transform: 'translateX(-50%) translateY(-10px)' },
+                 { opacity: 1, transform: 'translateX(-50%) translateY(0)' }],
+                { duration: 300, fill: 'forwards' }
+            );
 
-    setTimeout(() => {
-        secret.animate(
-            [{ opacity: 1 }, { opacity: 0 }],
-            { duration: 400, fill: 'forwards' }
-        );
-        setTimeout(() => secret.remove(), 500);
-    }, 2000);
-}
+            setTimeout(() => {
+                secret.animate(
+                    [{ opacity: 1 }, { opacity: 0 }],
+                    { duration: 400, fill: 'forwards' }
+                );
+                setTimeout(() => secret.remove(), 500);
+            }, 2000);
+        }
 
+        // === МЕНЮ ===
+        const menuBtn = document.getElementById('menuBtn');
+        const menu = document.getElementById('menu');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && e.target !== menuBtn) {
+                menu.classList.remove('open');
+            }
+        });
+
+        // === ТЕМА ===
+        const themeToggle = document.getElementById('themeToggle');
+
+        function applyTheme(on) {
+            document.body.classList.toggle('new-year', on);
+            themeToggle.textContent = on
+                ? '🎨 Выключить новогоднюю тему'
+                : '🎄 Новогодняя тема';
+            localStorage.setItem('nyTheme', on ? '1' : '0');
+
+            // Убираем все снежинки с экрана (при любом переключении)
+            document.querySelectorAll('.snowflake').forEach(f => f.remove());
+
+            // Тему включили — запускаем снег заново
+            if (on) {
+                createSnow();
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            applyTheme(!document.body.classList.contains('new-year'));
+        });
+
+        // Восстановить выбор после перезагрузки
+        if (localStorage.getItem('nyTheme') === '1') {
+            applyTheme(true);
+        }
+
+        // === ВЫХОД ===
+        document.getElementById('exitBtn').addEventListener('click', () => {
+            window.close(); // работает, если вкладку открыли скриптом
+
+            if (!window.closed) {
+                const screen = document.createElement('div');
+                screen.className = 'exit-screen';
+                screen.innerHTML = `
+                    <p>Спасибо, что были с нами! ❄️</p>
+                    <button onclick="location.reload()">Вернуться на сайт</button>`;
+                document.body.appendChild(screen);
+            }
+        });
     </script>
 
 </body>
