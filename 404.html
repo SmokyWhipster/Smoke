@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❄️ Сугроб не найден</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 80px;
+            color: #fbbf24;
+            line-height: 1;
+            margin: 0;
+        }
+        p {
+            font-size: 20px;
+            color: #94a3b8;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+        .btn-404 {
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+        .btn-404:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>❄️ 404</h1>
+    <p>Такой сугроб не найден. Снежинки унесли эту страницу в лес… Но мы можем вернуться!</p>
+    <a href="/" class="btn-404">Вернуться на главную</a>
+
+    <!-- Лёгкий снег, чтобы было по-новогоднему -->
+    <script>
+        function createSnow() {
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('div');
+                flake.textContent = '❄';
+                flake.style.position = 'fixed';
+                flake.style.left = (Math.random() * 100) + 'vw';
+                flake.style.top = '-10px';
+                flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.3;
+                flake.style.pointerEvents = 'none';
+                document.body.appendChild(flake);
+
+                const duration = Math.random() * 4000 + 2000;
+                flake.animate([
+                    { transform: 'translateY(0)' },
+                    { transform: `translateY(${window.innerHeight + 50}px)` }
+                ], { duration, iterations: Infinity, easing: 'linear' });
+            }
+        }
+        createSnow();
+    </script>
+</body>
+</html>
